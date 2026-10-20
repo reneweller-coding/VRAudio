@@ -26,6 +26,20 @@ ritual recordings, the nearest the family has measured, and the report says so.
 
 All values also go to work/mix_audit/audit.json (and <tag>.json), the third-octave curves with them (the tonal
 balance the master stages are tuned to). Needs numpy, scipy and ffmpeg on the PATH (or FFMPEG).
+
+**The image** (20.10.2026, the user: "diese Klarheit, diese Stereobreite, diese perfekte Ortung" -- Ultimae, Robert
+Rich), per octave from 63 Hz to 16 kHz, in the loudest five minutes of the middle 80 %: the width (side over mid, dB);
+the coherence of the two channels (the time-averaged magnitude-squared coherence: 1 where a source sits in one place,
+panned or centred, 0 in a diffuse field -- what a listener can place, against what only surrounds); and the spread of
+the sources over the field (the energy-weighted standard deviation of every time-frequency bin's pan index from the
+channels' magnitudes, 0 all in the centre, 1 hard left and right). With them the clarity: the spectral flatness of
+250 Hz .. 4 kHz (0 clean lines, 1 noise).
+
+    python tools/mix_audit.py --refs ambient "G:/Downloads/JDownloader/Israbox/Robert Rich - Vestiges (2016) FLAC" ...
+    python tools/mix_audit.py --only noctuary empyrean --skip-render --against ambient
+
+--refs measures every recording in the folders (the image, the clarity, the loudness) and keeps the statistics in
+tools/refs/<name>.json -- never the audio. --against adds a section per instrument: its demos against that reference.
 """
 import argparse
 import importlib.util
@@ -125,6 +139,90 @@ def db(v):
 
 # ------------------------------------------------------------------------------------- family measures
 
+#: The image's octave bands (centres, Hz).
+OCTAVES = [63, 125, 250, 500, 1000, 2000, 4000, 8000, 16000]
+AUDIO = ('.flac', '.wav', '.mp3', '.m4a', '.ogg', '.opus', '.webm', '.aiff', '.aif', '.wv', '.ape')
+
+
+def image_window(series, dur, seconds=300.0):
+    """Where the loudest `seconds` of the middle 80 % begin (the image is read there; a sleep concert is hours long)."""
+    inner = [(t, v) for t, v in series if 0.1 * dur + 3.0 <= t <= 0.9 * dur]
+    if dur <= seconds + 10.0 or len(inner) < 50:
+        return 0.0, dur
+    t = np.array([a for a, _ in inner])
+    e = np.power(10.0, np.array([v for _, v in inner]) / 10.0)
+    k = int(seconds * 10)
+    if len(e) <= k:
+        return max(0.0, t[0] - 3.0), min(seconds, dur)
+    w = np.convolve(e, np.ones(k) / k, mode='valid')
+    return max(0.0, float(t[int(np.argmax(w))]) - 3.0), seconds
+
+
+def imaging(x, sr):
+    """Per octave: width (dB), coherence (0 .. 1) and spread (0 .. 1); and the clarity (flatness of 250 Hz .. 4 kHz)."""
+    n, hop = 4096, 2048
+    win = np.hanning(n)
+    f = np.fft.rfftfreq(n, 1.0 / sr)
+    nb = len(f)
+    pll, prr, pm, ps = (np.zeros(nb) for _ in range(4))
+    plr = np.zeros(nb, dtype=complex)
+    band = np.full(nb, -1)
+    for i, c in enumerate(OCTAVES):
+        band[(f >= c / np.sqrt(2)) & (f < c * np.sqrt(2))] = i
+    se, sp, sp2 = (np.zeros(len(OCTAVES)) for _ in range(3))
+    frames = max(0, (x.shape[1] - n) // hop)
+    for a in range(0, frames, 256):
+        idx = np.arange(a, min(a + 256, frames)) * hop
+        L = np.fft.rfft(np.stack([x[0, s:s + n] for s in idx]) * win, axis=1)
+        R = np.fft.rfft(np.stack([x[1, s:s + n] for s in idx]) * win, axis=1)
+        aL, aR = np.abs(L), np.abs(R)
+        pll += (aL ** 2).sum(0)
+        prr += (aR ** 2).sum(0)
+        plr += (L * np.conj(R)).sum(0)
+        pm += (np.abs(L + R) ** 2).sum(0) / 4.0
+        ps += (np.abs(L - R) ** 2).sum(0) / 4.0
+        e = aL ** 2 + aR ** 2
+        pan = (aR - aL) / (aR + aL + 1e-20)
+        for i in range(len(OCTAVES)):
+            sel = band == i
+            ee = e[:, sel]
+            se[i] += ee.sum()
+            sp[i] += (ee * pan[:, sel]).sum()
+            sp2[i] += (ee * pan[:, sel] ** 2).sum()
+    out = {'width_oct': [], 'coh_oct': [], 'spread_oct': []}
+    msc = np.abs(plr) ** 2 / np.maximum(pll * prr, 1e-30)
+    for i in range(len(OCTAVES)):
+        sel = band == i
+        tot = (pll + prr)[sel]
+        if tot.sum() <= 1e-20 or se[i] <= 1e-20:
+            out['width_oct'].append(None)
+            out['coh_oct'].append(None)
+            out['spread_oct'].append(None)
+            continue
+        out['width_oct'].append(db(ps[sel].sum() / max(pm[sel].sum(), 1e-30)))
+        out['coh_oct'].append(float((msc[sel] * tot).sum() / tot.sum()))
+        mean = sp[i] / se[i]
+        out['spread_oct'].append(float(np.sqrt(max(sp2[i] / se[i] - mean * mean, 0.0))))
+    mid = (f >= 250) & (f < 8000)
+    tot = (pll + prr)[mid]
+    out['width_mid'] = db(ps[mid].sum() / max(pm[mid].sum(), 1e-30))
+    out['coh_mid'] = float((msc[mid] * tot).sum() / max(tot.sum(), 1e-30))
+    sel = [i for i, c in enumerate(OCTAVES) if 250 <= c <= 4000 and out['spread_oct'][i] is not None]
+    out['spread_mid'] = float(np.average([out['spread_oct'][i] for i in sel], weights=[se[i] for i in sel])) if sel else None
+    cl = (f >= 250) & (f < 4000)
+    pw = (pll + prr)[cl] / max(frames, 1)
+    out['flat_mid'] = float(np.exp(np.mean(np.log(pw + 1e-30))) / max(np.mean(pw), 1e-30))
+    return out
+
+
+def image_measures(path, series, dur):
+    """The image and the clarity of a recording or a render, in its loudest five minutes of the middle 80 %."""
+    sr = 48000
+    start, length = image_window(series, dur)
+    x = decode(path, sr, start=start, dur=length)
+    spans, _ = loud_part([(t - start, v) for t, v in series if start <= t <= start + length], length)
+    return imaging(gather(x, spans, sr), sr)
+
 def loud_part(series, dur):
     """The loud part: the 3 s windows of the middle 80 % whose short-term loudness is in the loudest 40 %."""
     inner = [(t, s) for t, s in series if 0.1 * dur + 3.0 <= t <= 0.9 * dur and s > -60.0]
@@ -219,6 +317,7 @@ def family_measures(wav, work):
     f, p = power(mid, sr, 1 << 15)
     r['thirds'] = thirds(f, p)
     r['seconds'] = round(dur, 1)
+    r.update(image_measures(wav, series, dur))
     return r, series
 
 
@@ -554,6 +653,142 @@ def report(key, inst, exe, results, tag):
     return '\n'.join(lines) + '\n'
 
 
+REFS = os.path.join(HERE, 'refs')
+#: The measures a reference keeps and an instrument is held against (scalars; the octave lists apart).
+REF_KEYS = ('lufs', 'lra', 'true_peak', 'loud20', 'plr_db', 'tilt_db_oct', 'tilt_dev_db', 'corr_low', 'corr_all',
+            'mono_loss_db', 'width_mid', 'coh_mid', 'spread_mid', 'flat_mid')
+OCT_KEYS = ('width_oct', 'coh_oct', 'spread_oct')
+
+
+def measure_recording(path):
+    """One recording: its loudness (ffmpeg), the family's measures on its loud part, the image -- statistics only."""
+    try:
+        lufs, lra, tp, loud20, series = ebur128(path)
+        if not series:
+            return None
+        dur = series[-1][0]
+        sr = 48000
+        start, length = image_window(series, dur)
+        x = decode(path, sr, start=start, dur=length)
+        local = [(t - start, v) for t, v in series if start <= t <= start + length]
+        spans, p90p10 = loud_part(local, length)
+        xl = gather(x, spans, sr)
+        if xl.shape[1] < sr * 10 or np.max(np.abs(xl)) < 1e-4:
+            return None
+        r = {'lufs': lufs, 'lra': lra, 'true_peak': tp, 'loud20': loud20, 'plr_db': tp - lufs, 'p90_p10_db': p90p10,
+             'seconds': round(dur, 1)}
+        r['corr_low'], r['corr_all'] = correlation(xl, sr)
+        r['mono_loss_db'] = mono_loss(xl, sr)
+        f, p = power(xl, sr)
+        r['tilt_db_oct'], r['tilt_dev_db'] = tilt(f, p)
+        f, p = power(xl, sr, 1 << 15)
+        r['thirds'] = thirds(f, p)
+        r.update(imaging(xl, sr))
+        return r
+    except Exception as e:   # a broken file is skipped, said aloud
+        print('  skipped %s: %s' % (path, str(e)[:120]), flush=True)
+        return None
+
+
+def summarise(rows):
+    """Percentiles of every scalar measure and per octave of the image."""
+    out = {}
+    for k in REF_KEYS + ('p90_p10_db',):
+        out[k] = pct([r.get(k) for r in rows])
+    for k in OCT_KEYS:
+        out[k] = [pct([r[k][i] for r in rows if r.get(k) and r[k][i] is not None]) for i in range(len(OCTAVES))]
+    th = np.array([r['thirds'] for r in rows if r.get('thirds')])
+    if len(th):
+        out['thirds'] = {'centres': THIRDS.tolist(), 'lo': np.percentile(th, 10, axis=0).tolist(),
+                         'mid': np.median(th, axis=0).tolist(), 'hi': np.percentile(th, 90, axis=0).tolist()}
+    return out
+
+
+def build_refs(name, folders, jobs):
+    """Measures every recording in `folders` (recursively) into tools/refs/<name>.json: the rows and their summary."""
+    from multiprocessing import Pool
+    files = []
+    for d in folders:
+        if os.path.isfile(d):
+            files.append(d)
+            continue
+        for root, _, names in os.walk(d):
+            files += [os.path.join(root, n) for n in sorted(names) if n.lower().endswith(AUDIO)]
+    print('%s: %d recordings' % (name, len(files)), flush=True)
+    rows = []
+    with Pool(jobs) as pool:
+        for i, (path, r) in enumerate(zip(files, pool.imap(measure_recording, files)), 1):
+            if r is None:
+                continue
+            r['album'] = os.path.basename(os.path.dirname(path))
+            r['track'] = os.path.splitext(os.path.basename(path))[0]
+            rows.append(r)
+            print('  [%3d/%d] %-60s LUFS %+.1f  width %+.1f  coh %.2f  spread %.2f  flat %.4f' % (
+                i, len(files), r['track'][:60], r['lufs'], r['width_mid'], r['coh_mid'], r['spread_mid'] or 0,
+                r['flat_mid']), flush=True)
+    os.makedirs(REFS, exist_ok=True)
+    out = os.path.join(REFS, name + '.json')
+    json.dump({'name': name, 'folders': [os.path.basename(d.rstrip('/\\')) for d in folders], 'count': len(rows),
+               'summary': summarise(rows), 'rows': rows}, open(out, 'w', encoding='utf-8'), indent=1)
+    print('written to %s (%d recordings, statistics only)' % (out, len(rows)), flush=True)
+
+
+def against(results, name):
+    """A report section: every demo's image, clarity and loudness against the reference `name`."""
+    ref = json.load(open(os.path.join(REFS, name + '.json'), encoding='utf-8'))
+    sm = ref['summary']
+    lines = ['', '## Against %s (%d recordings, 10th .. 90th percentile)' % (name, ref['count']), '',
+             '| measure | refs p10 | p50 | p90 | ' + ' | '.join(results) + ' |', '|---' * (4 + len(results)) + '|']
+    for k in REF_KEYS:
+        band = sm.get(k)
+        if not band:
+            continue
+        cells = []
+        for r in results.values():
+            v = r['family'].get(k)
+            mark = verdict(v, band)
+            cells.append(fmt(k, v) + ('' if mark in ('in', '') else (' ↓' if mark == 'low' else ' ↑')))
+        lines.append('| %s | %s | %s | %s | %s |' % (k, fmt(k, band['lo']), fmt(k, band['mid']), fmt(k, band['hi']),
+                                                   ' | '.join(cells)))
+    for k in OCT_KEYS:
+        lines += ['', '%s per octave (refs median [p10 .. p90]; the demos):' % k, '',
+                  '| Hz | refs | ' + ' | '.join(results) + ' |', '|---' * (2 + len(results)) + '|']
+        for i, c in enumerate(OCTAVES):
+            band = sm[k][i]
+            if not band:
+                continue
+            cells = []
+            for r in results.values():
+                v = (r['family'].get(k) or [None] * len(OCTAVES))[i]
+                mark = verdict(v, band)
+                cells.append(('-' if v is None else '%.2f' % v) + ('' if mark in ('in', '') else (' ↓' if mark == 'low' else ' ↑')))
+            lines.append('| %d | %.2f [%.2f .. %.2f] | %s |' % (c, band['mid'], band['lo'], band['hi'], ' | '.join(cells)))
+    return '\n'.join(lines) + '\n'
+
+
+#: ImageMatch's five bands (Image.h) as the octaves they hold: under 180 Hz, 180-500, 500-1400, 1400-5600, over 5600.
+IMAGE_BANDS = ((63, 125), (250,), (500, 1000), (2000, 4000), (8000, 16000))
+
+
+def image_ranges(names):
+    """The ranges ImageMatch is given: per band the first and third quartile of the references' width (side over mid,
+    dB) -- every recording's band the mean of its octaves -- over the references named (pooled)."""
+    rows = []
+    for name in names:
+        rows += json.load(open(os.path.join(REFS, name + '.json'), encoding='utf-8'))['rows']
+    lo, hi = [], []
+    for octs in IMAGE_BANDS:
+        idx = [OCTAVES.index(c) for c in octs]
+        v = [np.mean([r['width_oct'][i] for i in idx]) for r in rows
+             if r.get('width_oct') and all(r['width_oct'][i] is not None for i in idx)]
+        lo.append(float(np.percentile(v, 25)))
+        hi.append(float(np.percentile(v, 75)))
+    print('%s (%d recordings)' % ('+'.join(names), len(rows)))
+    print('    static const float Lo[ImageMatch::Bands] = { %s };' % ', '.join('%.1ff' % x for x in lo))
+    print('    static const float Hi[ImageMatch::Bands] = { %s };' % ', '.join('%.1ff' % x for x in hi))
+    return lo, hi
+
+
 def compare(tags):
     """Two runs side by side: per instrument the readings outside their references and outside the norms (over all the
     demos), the worst codec peaks, and every measure whose count changed."""
@@ -595,9 +830,19 @@ def main():
     ap.add_argument('--skip-render', action='store_true', help='measure the renders kept, render nothing')
     ap.add_argument('--tag', default='', help='name the reports <instrument>.<tag>.md and <tag>.json')
     ap.add_argument('--compare', nargs=2, metavar=('BEFORE', 'AFTER'), help='two runs side by side (their tags)')
+    ap.add_argument('--refs', nargs='+', metavar=('NAME', 'FOLDER'), help='measure folders of recordings as reference NAME')
+    ap.add_argument('--jobs', type=int, default=6, help='recordings measured at once (--refs)')
+    ap.add_argument('--image-ranges', help='ImageMatch ranges from the references NAME[+NAME...]')
+    ap.add_argument('--against', help='add sections against the references NAME[,NAME...] (tools/refs/NAME.json)')
     a = ap.parse_args()
     if a.compare:
         compare(a.compare)
+        return
+    if a.refs:
+        build_refs(a.refs[0], a.refs[1:], a.jobs)
+        return
+    if a.image_ranges:
+        image_ranges(a.image_ranges.split('+'))
         return
     os.makedirs(WORK, exist_ok=True)
     js = os.path.join(WORK, (a.tag or 'audit') + '.json')
@@ -630,7 +875,11 @@ def main():
         if not results:
             continue
         md = os.path.join(WORK, key + ('.' + a.tag if a.tag else '') + '.md')
-        open(md, 'w', encoding='utf-8').write(report(key, inst, exe, results, a.tag))
+        text = report(key, inst, exe, results, a.tag)
+        for name in (a.against or '').split(','):
+            if name:
+                text += against(results, name)
+        open(md, 'w', encoding='utf-8').write(text)
         store = json.load(open(js, encoding='utf-8')) if os.path.exists(js) else {}   # another run may have written
         store[key] = {n: {'family': r['family'], 'own': r['own'], 'ref': r['ref']} for n, r in results.items()}
         json.dump(store, open(js, 'w', encoding='utf-8'), indent=1)
