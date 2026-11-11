@@ -789,6 +789,37 @@ def image_ranges(names):
     return lo, hi
 
 
+#: BalanceMatch's bands: the edges its meters cross at, Hz (under 56, 56-141, 141-449, 449-1425, 1425-5700, over).
+BALANCE_EDGES = (56.0, 141.0, 449.0, 1425.0, 5700.0)
+
+
+def balance_ranges(names):
+    """The ranges BalanceMatch is given: per band the first and third quartile of its share of the whole (dB) -- every
+    recording's shares from its third-octave curve, the thirds folded at the meters' edges by their own centres -- over
+    the references named (pooled). The curve begins at 24.8 Hz (THIRDS): the tables of 21.10.2026 were worked out
+    by hand as if it began at 40 Hz, which put every band two thirds of an octave too low (a sub 15 to 20 dB under the
+    recordings', presence and air over them). Hence this option: the tables come from here and nowhere else."""
+    rows = []
+    for name in names:
+        rows += json.load(open(os.path.join(REFS, name + '.json'), encoding='utf-8'))['rows']
+    edges = (0.0,) + BALANCE_EDGES + (1e9,)
+    shares = []
+    for r in rows:
+        t = r.get('thirds')
+        if not t or len(t) != len(THIRDS):
+            continue
+        p = 10.0 ** (np.array(t, dtype=float) / 10.0)
+        shares.append([10.0 * math.log10(max(p[(THIRDS >= edges[k]) & (THIRDS < edges[k + 1])].sum() / p.sum(), 1e-12))
+                       for k in range(len(edges) - 1)])
+    shares = np.array(shares)
+    lo, mid, hi = (np.percentile(shares, q, axis=0) for q in (25, 50, 75))
+    print('%s (%d recordings; under 56 Hz, 56-141, 141-449, 449-1425, 1425-5700, over 5700)' % ('+'.join(names), len(shares)))
+    print('    static const float BalanceLo[BalanceMatch::Bands] = { %s };' % ', '.join('%.1ff' % x for x in lo))
+    print('    static const float BalanceHi[BalanceMatch::Bands] = { %s };' % ', '.join('%.1ff' % x for x in hi))
+    print('    medians: %s' % ', '.join('%.1f' % x for x in mid))
+    return lo, hi
+
+
 def compare(tags):
     """Two runs side by side: per instrument the readings outside their references and outside the norms (over all the
     demos), the worst codec peaks, and every measure whose count changed."""
@@ -833,6 +864,7 @@ def main():
     ap.add_argument('--refs', nargs='+', metavar=('NAME', 'FOLDER'), help='measure folders of recordings as reference NAME')
     ap.add_argument('--jobs', type=int, default=6, help='recordings measured at once (--refs)')
     ap.add_argument('--image-ranges', help='ImageMatch ranges from the references NAME[+NAME...]')
+    ap.add_argument('--balance-ranges', help='BalanceMatch ranges from the references NAME[+NAME...]')
     ap.add_argument('--against', help='add sections against the references NAME[,NAME...] (tools/refs/NAME.json)')
     a = ap.parse_args()
     if a.compare:
@@ -843,6 +875,9 @@ def main():
         return
     if a.image_ranges:
         image_ranges(a.image_ranges.split('+'))
+        return
+    if a.balance_ranges:
+        balance_ranges(a.balance_ranges.split('+'))
         return
     os.makedirs(WORK, exist_ok=True)
     js = os.path.join(WORK, (a.tag or 'audit') + '.json')
