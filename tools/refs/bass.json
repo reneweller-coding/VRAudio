@@ -1,0 +1,218 @@
+{
+ "what": "bass.py on reference tracks: 300 s from 35 % into each; per measure the first quartile, the median and the third quartile (and how many tracks had it), and per group the medians. Statistics only.",
+ "all": {
+  "count": 68,
+  "share": [
+   -4.375,
+   -2.809,
+   -1.231
+  ],
+  "share_n": 68,
+  "top": [
+   -10.166,
+   -7.694,
+   -6.231
+  ],
+  "top_n": 68,
+  "same": [
+   0.358,
+   0.467,
+   0.808
+  ],
+  "same_n": 68,
+  "dwell": [
+   10.0,
+   10.0,
+   30.0
+  ],
+  "dwell_n": 68,
+  "m0": [
+   0.0,
+   0.062,
+   0.256
+  ],
+  "m0_n": 60,
+  "m1": [
+   0.0,
+   0.076,
+   0.2
+  ],
+  "m1_n": 60,
+  "m2": [
+   0.0,
+   0.068,
+   0.227
+  ],
+  "m2_n": 60,
+  "m3": [
+   0.0,
+   0.08,
+   0.223
+  ],
+  "m3_n": 60,
+  "m4": [
+   0.0,
+   0.031,
+   0.182
+  ],
+  "m4_n": 60,
+  "m5": [
+   0.0,
+   0.167,
+   0.353
+  ],
+  "m5_n": 60,
+  "m6": [
+   0.0,
+   0.0,
+   0.045
+  ],
+  "m6_n": 60,
+  "fifth": [
+   -16.824,
+   -11.529,
+   -8.43
+  ],
+  "fifth_n": 68,
+  "octave": [
+   -15.045,
+   -11.897,
+   -7.754
+  ],
+  "octave_n": 68,
+  "spread": [
+   3.0,
+   5.0,
+   8.25
+  ],
+  "spread_n": 68,
+  "minutes": [
+   5.0,
+   5.0,
+   5.0
+  ],
+  "minutes_n": 68
+ },
+ "groups": {
+  "eno": {
+   "who": "Brian Eno",
+   "count": 10,
+   "median": {
+    "share": -4.395,
+    "top": -7.722,
+    "same": 0.35,
+    "dwell": 10.0,
+    "m0": 0.199,
+    "m1": 0.044,
+    "m2": 0.087,
+    "m3": 0.061,
+    "m4": 0.124,
+    "m5": 0.304,
+    "m6": 0.0,
+    "fifth": -17.722,
+    "octave": -11.438,
+    "spread": 3.5
+   }
+  },
+  "lustmord": {
+   "who": "Lustmord",
+   "count": 10,
+   "median": {
+    "share": -1.561,
+    "top": -7.66,
+    "same": 0.6,
+    "dwell": 15.0,
+    "m0": 0.0,
+    "m1": 0.182,
+    "m2": 0.0,
+    "m3": 0.182,
+    "m4": 0.0,
+    "m5": 0.1,
+    "m6": 0.105,
+    "fifth": -9.605,
+    "octave": -10.836,
+    "spread": 7.0
+   }
+  },
+  "rich": {
+   "who": "Robert Rich",
+   "count": 13,
+   "median": {
+    "share": -2.841,
+    "top": -9.918,
+    "same": 0.4,
+    "dwell": 10.0,
+    "m0": 0.182,
+    "m1": 0.214,
+    "m2": 0.1,
+    "m3": 0.091,
+    "m4": 0.083,
+    "m5": 0.214,
+    "m6": 0.0,
+    "fifth": -10.483,
+    "octave": -13.989,
+    "spread": 5.0
+   }
+  },
+  "roach": {
+   "who": "Steve Roach",
+   "count": 13,
+   "median": {
+    "share": -2.989,
+    "top": -10.025,
+    "same": 0.4,
+    "dwell": 10.0,
+    "m0": 0.0,
+    "m1": 0.1,
+    "m2": 0.227,
+    "m3": 0.08,
+    "m4": 0.15,
+    "m5": 0.182,
+    "m6": 0.0,
+    "fifth": -9.012,
+    "octave": -13.785,
+    "spread": 6.5
+   }
+  },
+  "sotl": {
+   "who": "Stars of the Lid",
+   "count": 10,
+   "median": {
+    "share": -3.686,
+    "top": -6.475,
+    "same": 0.667,
+    "dwell": 30.0,
+    "m0": 0.136,
+    "m1": 0.0,
+    "m2": 0.0,
+    "m3": 0.0,
+    "m4": 0.0,
+    "m5": 0.0,
+    "m6": 0.0,
+    "fifth": -14.622,
+    "octave": -10.52,
+    "spread": 2.5
+   }
+  },
+  "space": {
+   "who": "space ambient (Solar Fields, Carbon Based Lifeforms, H.U.V.A. Network, Deep Space Network, Tetsu Inoue)",
+   "count": 12,
+   "median": {
+    "share": -1.339,
+    "top": -6.938,
+    "same": 0.833,
+    "dwell": 30.0,
+    "m0": 0.188,
+    "m1": 0.0,
+    "m2": 0.0,
+    "m3": 0.0,
+    "m4": 0.0,
+    "m5": 0.155,
+    "m6": 0.0,
+    "fifth": -12.273,
+    "octave": -9.229,
+    "spread": 9.0
+   }
+  }
+ }
+}
