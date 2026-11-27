@@ -1,0 +1,413 @@
+{
+ "what": "motion.py on reference tracks of ten minutes and more: per measure the first quartile, the median and the third quartile (and how many tracks had it). \"all\": whole tracks; \"five\": five minutes from 35 % into the same tracks (for renders under eight minutes). Statistics only.",
+ "all": {
+  "count": 68,
+  "drift_10s": [
+   2.783,
+   3.356,
+   4.314
+  ],
+  "drift_10s_n": 68,
+  "drift_30s": [
+   3.431,
+   4.16,
+   4.736
+  ],
+  "drift_30s_n": 68,
+  "drift_2m": [
+   4.306,
+   5.255,
+   6.101
+  ],
+  "drift_2m_n": 68,
+  "drift_5m": [
+   5.006,
+   5.996,
+   7.417
+  ],
+  "drift_5m_n": 68,
+  "drift_10m": [
+   5.665,
+   6.599,
+   8.089
+  ],
+  "drift_10m_n": 53,
+  "drift_ratio": [
+   1.369,
+   1.752,
+   2.093
+  ],
+  "drift_ratio_n": 68,
+  "novelty": [
+   1.207,
+   2.566,
+   3.565
+  ],
+  "novelty_n": 68,
+  "events": [
+   2.553,
+   8.256,
+   37.239
+  ],
+  "events_n": 68,
+  "loud30": [
+   4.99,
+   7.422,
+   10.368
+  ],
+  "loud30_n": 68,
+  "moves": [
+   10.091,
+   16.294,
+   21.897
+  ],
+  "moves_n": 68,
+  "chroma_30s": [
+   0.206,
+   0.352,
+   0.494
+  ],
+  "chroma_30s_n": 68,
+  "chroma_2m": [
+   0.267,
+   0.462,
+   0.629
+  ],
+  "chroma_2m_n": 68,
+  "chroma_5m": [
+   0.322,
+   0.527,
+   0.736
+  ],
+  "chroma_5m_n": 68,
+  "minutes": [
+   11.29,
+   14.33,
+   18.872
+  ],
+  "minutes_n": 68
+ },
+ "tracks": [
+  "eno: Brian Eno / Ambient 1 (Music For Airports) / 01 - 1-1",
+  "eno: Brian Eno / Ambient 1 (Music For Airports) / 04 - 2-2",
+  "eno: Brian Eno / Compact Forest Proposal / 03 - Compact Forest Proposal, Condition 4",
+  "eno: Brian Eno / Compact Forest Proposal / 05 - Compact Forest Proposal, Condition 7",
+  "eno: Brian Eno / I Instrumental / 3.01 - 11",
+  "eno: Brian Eno / I Instrumental / 3.04 - Thursday Afternoon (Edit)",
+  "eno: Brian Eno / Kite Stories / 03 - Kites III",
+  "eno: Brian Eno / Music For Civic Recovery Centre / 01 - The Quiet Club",
+  "eno: Brian Eno / Music For Installations / 1.04 - Flower Bells",
+  "eno: Brian Eno / Music For Installations / 3.01 - Atmospheric Lightness",
+  "lustmord: Lustmord / Carbon-Core / 02 - The Conflict Of Symbols",
+  "lustmord: Lustmord / Carbon-Core / 04 - Born Of Cold Light",
+  "lustmord: Lustmord / The Monstrous Soul / 02 - Primordial Atom",
+  "lustmord: Lustmord / The Monstrous Soul / 05 - The Fourth And Final Key",
+  "lustmord: Lustmord / The Place Where The Black Stars Hang / 02 - Section 2- Aldebaran Of The Hyades",
+  "lustmord: Lustmord / The Place Where The Black Stars Hang / 03 - Section 3- Dark Companion",
+  "lustmord: Lustmord / [Other Dub] / 01 - Other Dub Part I",
+  "lustmord: Lustmord / [Other Dub] / 02 - Other Dub Part II",
+  "lustmord: Lustmord / [The Dark Places Of The Earth] / 01 - Fallen",
+  "lustmord: Lustmord / [The Dark Places Of The Earth] / 02 - Atom",
+  "rich: Robert Rich / A Troubled Resting Place / 01 - The Simorgh Sleeps On Velvet Tongues",
+  "rich: Robert Rich / A Troubled Resting Place / 04 - Bioelectric Plasma",
+  "rich: Robert Rich / Calling Down The Sky / 01 - Erasing Traces",
+  "rich: Robert Rich / Calling Down The Sky / 03 - Vertigo",
+  "rich: Robert Rich / Perpetual - A Somnium Continuum / 01 - Perpetual Part 1",
+  "rich: Robert Rich / Perpetual - A Somnium Continuum / 03 - Perpetual Part 3",
+  "rich: Robert Rich / Seven Veils / 02 - Alhambra",
+  "rich: Robert Rich / Seven Veils / 04 - A Silken Thread",
+  "rich: Robert Rich / Shamballa (Live, May 20, 2000) / 06 - Synergistic Perceptions",
+  "rich: Robert Rich / Sleep Concert At Gray Area, 24 Feb 2018 / 02 - Part 1",
+  "rich: Robert Rich / Sleep Concert At Gray Area, 24 Feb 2018 / 03 - Part 2",
+  "rich: Robert Rich / Somnium / 01 - Part 1",
+  "rich: Robert Rich / Somnium / 02 - Part 2",
+  "roach: Steve Roach / Alive In The Vortex / 01 - Vortex 1",
+  "roach: Steve Roach / Alive In The Vortex / 04 - Vortex 4",
+  "roach: Steve Roach / All Is Now - Live 2002 / 1.08 - Part 8 - San Francisco (Infinite Heart)",
+  "roach: Steve Roach / All Is Now - Live 2002 / 2.11 - Part 2",
+  "roach: Steve Roach / New Life Dreaming / 01 - Perfect Dream",
+  "roach: Steve Roach / Origins / 02 - Connected Underground",
+  "roach: Steve Roach / Origins / 06 - Dreaming Now, Then",
+  "roach: Steve Roach / Painting In The Dark / 03 - Painting At The Edge",
+  "roach: Steve Roach / Painting In The Dark / 06 - Phosphene View",
+  "roach: Steve Roach / Stillpoint / 01 - Serenity In Waves",
+  "roach: Steve Roach / Stillpoint / 02 - Deeper...Still",
+  "roach: Steve Roach / The Desert Collection Volume One / 04 - The Eternal Expanse",
+  "roach: Steve Roach / The Desert Collection Volume One / 05 - The Ribbon Rails Of Promise",
+  "sotl: Stars Of The Lid / Gravitational Pull Vs. The Desire For An Aquatic Life / 02 - Cantus II; In Memory Of Warren Wiltzie",
+  "sotl: Stars Of The Lid / Gravitational Pull Vs. The Desire For An Aquatic Life / 04 - Lactate's Moment",
+  "sotl: Stars Of The Lid / Music For Nitrous Oxide / 02 - Adamord",
+  "sotl: Stars Of The Lid / Music For Nitrous Oxide / 07 - Tape Hiss Makes Me Happy",
+  "sotl: Stars Of The Lid / Stars Of The Lid And Their Refinement Of The Decline / 1.06 - Don't Bother They're Here",
+  "sotl: Stars Of The Lid / Stars Of The Lid And Their Refinement Of The Decline / 2.18 - December Hunting For Vegetarian Fuckface",
+  "sotl: Stars Of The Lid / The Ballasted Orchestra / 04 - Taphead",
+  "sotl: Stars Of The Lid / The Ballasted Orchestra / 08 - The Artificial Pine Arch Song",
+  "sotl: Stars Of The Lid / The Tired Sounds Of Stars Of The Lid / 2.11 - The Lonely People (Are Getting Lonelier)",
+  "sotl: Stars Of The Lid / The Tired Sounds Of Stars Of The Lid / 2.13 - Piano Aquieu",
+  "space: Carbon Based Lifeforms / Derelicts / 12 - Everwave",
+  "space: Deep Space Network / Big Rooms / 08 - Psycho Path",
+  "space: Deep Space Network / Traffic- Deep Space Network. Live / 01 - Silver Haze",
+  "space: Deep Space Network / Traffic- Deep Space Network. Live / 07 - Ultra Seven",
+  "space: H.U.V.A. Network / Distances / 08 - Overload (Putput Mix)",
+  "space: H.U.V.A. Network / Live At Glastonbury Festival 2005 / 07 - Distances (Live)",
+  "space: Solar Fields / Blue / 09 - Cloud-Kingdom (Solar Fields Remix)",
+  "space: Solar Fields / Blue / 10 - In Motion (Good Morning Edit)",
+  "space: Solar Fields / EarthShine / 03 - Black Arrow",
+  "space: Solar Fields / EarthShine / 04 - Brainbow",
+  "space: Tetsu Inoue / Ambiant Otaku / 02 - Low Of Vibration",
+  "space: Tetsu Inoue / Ambiant Otaku / 04 - Holy Dance"
+ ],
+ "five": {
+  "count": 68,
+  "drift_10s": [
+   2.528,
+   3.417,
+   4.238
+  ],
+  "drift_10s_n": 68,
+  "drift_30s": [
+   3.183,
+   4.08,
+   5.25
+  ],
+  "drift_30s_n": 68,
+  "drift_2m": [
+   3.482,
+   4.818,
+   5.855
+  ],
+  "drift_2m_n": 68,
+  "drift_5m": null,
+  "drift_5m_n": 0,
+  "drift_10m": null,
+  "drift_10m_n": 0,
+  "drift_ratio": null,
+  "drift_ratio_n": 0,
+  "novelty": [
+   0.0,
+   2.0,
+   4.0
+  ],
+  "novelty_n": 68,
+  "events": [
+   2.202,
+   6.406,
+   35.532
+  ],
+  "events_n": 68,
+  "loud30": [
+   2.84,
+   3.642,
+   5.825
+  ],
+  "loud30_n": 68,
+  "moves": [
+   7.881,
+   13.525,
+   22.983
+  ],
+  "moves_n": 68,
+  "chroma_30s": [
+   0.147,
+   0.355,
+   0.483
+  ],
+  "chroma_30s_n": 68,
+  "chroma_2m": [
+   0.245,
+   0.391,
+   0.72
+  ],
+  "chroma_2m_n": 68,
+  "chroma_5m": null,
+  "chroma_5m_n": 0,
+  "minutes": [
+   5.0,
+   5.0,
+   5.0
+  ],
+  "minutes_n": 68
+ },
+ "groups": {
+  "rich": {
+   "who": "Robert Rich",
+   "count": 13,
+   "all_median": {
+    "drift_10s": 3.271,
+    "drift_30s": 4.135,
+    "drift_2m": 5.26,
+    "drift_5m": 5.972,
+    "drift_10m": 5.808,
+    "drift_ratio": 1.889,
+    "novelty": 1.967,
+    "events": 4.85,
+    "loud30": 10.044,
+    "moves": 13.932,
+    "chroma_30s": 0.494,
+    "chroma_2m": 0.594,
+    "chroma_5m": 0.69
+   },
+   "five_median": {
+    "drift_10s": 3.348,
+    "drift_30s": 3.675,
+    "drift_2m": 4.381,
+    "novelty": 2.0,
+    "events": 5.805,
+    "loud30": 3.73,
+    "moves": 15.458,
+    "chroma_30s": 0.566,
+    "chroma_2m": 0.767
+   }
+  },
+  "roach": {
+   "who": "Steve Roach",
+   "count": 13,
+   "all_median": {
+    "drift_10s": 3.452,
+    "drift_30s": 4.349,
+    "drift_2m": 5.196,
+    "drift_5m": 6.355,
+    "drift_10m": 7.448,
+    "drift_ratio": 1.487,
+    "novelty": 1.846,
+    "events": 1.95,
+    "loud30": 8.068,
+    "moves": 16.34,
+    "chroma_30s": 0.356,
+    "chroma_2m": 0.462,
+    "chroma_5m": 0.514
+   },
+   "five_median": {
+    "drift_10s": 3.466,
+    "drift_30s": 4.509,
+    "drift_2m": 4.679,
+    "novelty": 2.0,
+    "events": 2.402,
+    "loud30": 3.841,
+    "moves": 13.017,
+    "chroma_30s": 0.422,
+    "chroma_2m": 0.289
+   }
+  },
+  "sotl": {
+   "who": "Stars of the Lid",
+   "count": 10,
+   "all_median": {
+    "drift_10s": 3.228,
+    "drift_30s": 3.831,
+    "drift_2m": 5.095,
+    "drift_5m": 5.614,
+    "drift_10m": 6.324,
+    "drift_ratio": 2.011,
+    "novelty": 2.173,
+    "events": 3.256,
+    "loud30": 7.735,
+    "moves": 10.843,
+    "chroma_30s": 0.223,
+    "chroma_2m": 0.274,
+    "chroma_5m": 0.462
+   },
+   "five_median": {
+    "drift_10s": 3.043,
+    "drift_30s": 4.044,
+    "drift_2m": 4.756,
+    "novelty": 2.0,
+    "events": 2.302,
+    "loud30": 4.23,
+    "moves": 9.864,
+    "chroma_30s": 0.251,
+    "chroma_2m": 0.369
+   }
+  },
+  "eno": {
+   "who": "Brian Eno",
+   "count": 10,
+   "all_median": {
+    "drift_10s": 5.787,
+    "drift_30s": 6.627,
+    "drift_2m": 6.95,
+    "drift_5m": 7.027,
+    "drift_10m": 7.386,
+    "drift_ratio": 1.136,
+    "novelty": 3.778,
+    "events": 12.691,
+    "loud30": 5.729,
+    "moves": 18.269,
+    "chroma_30s": 0.404,
+    "chroma_2m": 0.422,
+    "chroma_5m": 0.466
+   },
+   "five_median": {
+    "drift_10s": 5.634,
+    "drift_30s": 5.867,
+    "drift_2m": 6.518,
+    "novelty": 2.0,
+    "events": 12.811,
+    "loud30": 3.871,
+    "moves": 17.085,
+    "chroma_30s": 0.365,
+    "chroma_2m": 0.372
+   }
+  },
+  "lustmord": {
+   "who": "Lustmord",
+   "count": 10,
+   "all_median": {
+    "drift_10s": 3.184,
+    "drift_30s": 3.667,
+    "drift_2m": 4.295,
+    "drift_5m": 5.321,
+    "drift_10m": 7.211,
+    "drift_ratio": 1.589,
+    "novelty": 0.876,
+    "events": 5.157,
+    "loud30": 6.417,
+    "moves": 22.2,
+    "chroma_30s": 0.368,
+    "chroma_2m": 0.456,
+    "chroma_5m": 0.751
+   },
+   "five_median": {
+    "drift_10s": 2.838,
+    "drift_30s": 3.588,
+    "drift_2m": 3.821,
+    "novelty": 0.0,
+    "events": 4.904,
+    "loud30": 3.095,
+    "moves": 23.695,
+    "chroma_30s": 0.347,
+    "chroma_2m": 0.55
+   }
+  },
+  "space": {
+   "who": "space ambient (Solar Fields, Carbon Based Lifeforms, H.U.V.A. Network, Deep Space Network, Tetsu Inoue)",
+   "count": 12,
+   "all_median": {
+    "drift_10s": 2.79,
+    "drift_30s": 4.129,
+    "drift_2m": 5.422,
+    "drift_5m": 7.08,
+    "drift_10m": 6.421,
+    "drift_ratio": 2.202,
+    "novelty": 3.489,
+    "events": 109.552,
+    "loud30": 6.493,
+    "moves": 7.597,
+    "chroma_30s": 0.117,
+    "chroma_2m": 0.242,
+    "chroma_5m": 0.277
+   },
+   "five_median": {
+    "drift_10s": 2.687,
+    "drift_30s": 3.874,
+    "drift_2m": 5.004,
+    "novelty": 2.0,
+    "events": 126.012,
+    "loud30": 3.439,
+    "moves": 6.407,
+    "chroma_30s": 0.118,
+    "chroma_2m": 0.246
+   }
+  }
+ }
+}
