@@ -2,7 +2,8 @@
 
     python harmony_check.py render GEN [--seeds 1,2,3] [--minutes 4] [--out DIR] [--build] [--set KEY=VALUE ...]
     python harmony_check.py check DIR [DIR ...] [--json FILE] [--gen GEN] [--triggers a,b]
-    python harmony_check.py all GEN [render options]          render, then check every render, one summary
+    python harmony_check.py all GEN [render options] [--keep-audio]   render, check, one summary; the audio is removed
+                                                                       afterwards unless --keep-audio
 
 GEN: phos (Phosphene), parh (Parhelion), tot (Totality), eph (Ephemeris), cine (Nacreous). A render DIR holds notes.mid,
 mix.wav and stems/ (the generator's own --midi and --stems). Renders run at below-normal priority, three at a time.
@@ -656,12 +657,15 @@ def main():
         print(__doc__)
         return
     cmd = a.pop(0)
-    opt = dict(seeds='1,2,3,4,5,6', minutes='4', out=None, build=False, json=None, sets=[], gen=None, triggers=None)
+    opt = dict(seeds='1,2,3,4,5,6', minutes='4', out=None, build=False, json=None, sets=[], gen=None, triggers=None,
+               keep_audio=False)
     rest = []
     while a:
         x = a.pop(0)
         if x == '--build':
             opt['build'] = True
+        elif x == '--keep-audio':
+            opt['keep_audio'] = True
         elif x == '--set':
             opt['sets'].append(a.pop(0))
         elif x.startswith('--'):
@@ -685,6 +689,15 @@ def main():
         rs.append(r)
         print(report(r), flush=True)
     print(summary(rs))
+    if cmd == 'all' and not opt['keep_audio']:
+        # 03.12.2026: the renders' stems are 0.7 to 4 GB each (a night's round left 240 GB on G:); the report, the JSON
+        # and notes.mid stay, the audio goes unless --keep-audio
+        gone = 0
+        for d in rest:
+            for f in glob.glob(os.path.join(d, '*.wav')) + glob.glob(os.path.join(d, 'stems', '*.wav')):
+                gone += os.path.getsize(f)
+                os.remove(f)
+        print('audio removed: %.1f GB (--keep-audio keeps it)' % (gone / 1e9))
     js = opt['json'] or (os.path.join(os.path.dirname(rest[0].rstrip('/\\')), 'harmony_check.json') if rest else None)
     if js:
         json.dump(rs, open(js, 'w'), indent=1, default=str)
