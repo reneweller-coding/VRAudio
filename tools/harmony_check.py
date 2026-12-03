@@ -34,7 +34,7 @@ ON THE SOUND (stems/*.wav against the notes; spectra of 0.34 s every 0.1 s, 30 H
   Reported per stem as seconds a minute with an audible foreign / tail-clash tone, and the worst moments.
   tuning     per pitched track with a stem: the cents between each note (>= 0.3 s) and the stem's nearest peak to its
              fundamental or 2nd/3rd partial -- median and share beyond 25 cents.
-  kick       the kick stem's pitch 40..200 ms after each kick note: Hz, the note it is nearest, cents, and the interval
+  kick       the kick stem's pitch 150..320 ms after each kick note (its tail, past the pitch sweep): Hz, the note it is nearest, cents, and the interval
              to the window's bass note (a kick a semitone off the bass is the classic wrong low note).
 """
 import glob
@@ -534,7 +534,9 @@ def kick_rule(x, N, wins):
     seen = []
     idx = NoteIndex(N['notes'])
     for t in N['kicks'][::4][:200]:
-        a = int((t + 0.04) * SR)
+        # 150 .. 320 ms after the hit: before 04.12.2026 it read from 40 ms, inside the pitch sweep, and read 1 .. 4
+        # semitones sharp (Ephemeris' round)
+        a = int((t + 0.15) * SR)
         seg = x[a:a + n]
         if len(seg) < n or np.max(np.abs(seg)) < 1e-4:
             continue
