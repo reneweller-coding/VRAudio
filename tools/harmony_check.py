@@ -380,6 +380,8 @@ def sound_rules(d, N, wins):
     stems = [s for s in stems if not re.search(r'(^|_)mix(_mix)?\.wav$', os.path.basename(s))]
     # the reference for 'audible' is the sum of the stems, not mix.wav: most generators level and master the mix,
     # so a stem's peak would always read far under it
+    if not stems:
+        return {}
     acc = None
     for sp in stems:
         x = mono(sp)
@@ -509,6 +511,8 @@ def tuning(S, notes):
             a2, b2, c2 = row[j - 1], row[j], row[j + 1]
             den = a2 - 2 * b2 + c2
             fb = bin_hz(B_LO + j + (0.5 * (a2 - c2) / den if den != 0 else 0.0))
+            if fb <= 0:   # a flat top read as a parabola's foot (03.12.2026: crashed Parhelion's baseline)
+                continue
             c = cents(fb, f)
             if best is None or abs(c) < abs(best):
                 best = c
