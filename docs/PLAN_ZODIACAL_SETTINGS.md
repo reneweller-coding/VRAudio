@@ -52,8 +52,8 @@ identical sample for sample. The full selftest is green. No level re-measure yet
    filter_in_sync), all fifteen models. The GPU sums every grain into the near, far and clear buses, so there is no
    output per voice: the filter sits on those buses (not the floor), before the resonators and the space -- the
    cloud's filter, as a paraphonic synth's: Env Amount follows the newest held voice, Key Track the voices' mean
-   note. Kept out of Engine.h (its SSE-without-AVX path has a typo, a.v for a.m_v, that Noctuary never compiles; the
-   plugin builds without AVX2). Selection page, Filter box. testFilter.
+   note. Kept out of Engine.h (the plugin builds without AVX2; the SSE-without-AVX path had a typo, a.v for a.m_v,
+   fixed in Noctuary 7b002ed and synced to Empyrean 2460177 and Zodiacal 28e0ed9). Selection page, Filter box. testFilter.
 3. 426faa7 LFO Phase/Depth/Sync/Mode (Global, Retrigger; Per Voice has no meaning for Zodiacal's instrument-wide
    sources), Env Depth/Sync, a clock (Internal at Tempo, or the host's tempo and position). The LFOs and envelopes as
    tables on their pages (a row each; ParamGroup::m_columns), Clock beside them; the inspector shows the new knobs.
