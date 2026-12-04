@@ -40,5 +40,31 @@ Measured 04.12.2026 from the three parameter tables (Core/src/Params.cpp):
 6. **Morph A - B** -- two slots and a position over beginMorph's machinery; the Morph page as Empyrean's.
 
 Every phase adds its knobs to the pages (ParamPageView), the dock's sources and the matrix's targets come with them.
+
+## Status (04.12.2026, Rene: "Ja, bau das mal bitte alles ein. Vermessen wird erst ganz am Ende nach Abstimmung")
+All six phases built, each with its own selftest, committed locally in GranularSynth; 74 new parameters, 316 in all. Every
+new parameter is appended at the end of the table (keys and host ids of the old ones unchanged) and defaults to what
+plays as before; a state saved before them loads them at their defaults. Checked: three presets (Cloud Bowl, 777,
+6100), 40 s each at a fixed seed, rendered by zodi_render built from 9ca6714 (before plan I) and from phase 6 --
+identical sample for sample. The full selftest is green. No level re-measure yet -- after Rene's word.
+1. 6de2ee7 Decay, Sustain, Vel to Attack (Grains page, Voice box). testEnvelope.
+2. 3de4f9a Noctuary's VoiceFilter byte for byte under Core/filter (Tools/family/sync_filter.py, ctest
+   filter_in_sync), all fifteen models. The GPU sums every grain into the near, far and clear buses, so there is no
+   output per voice: the filter sits on those buses (not the floor), before the resonators and the space -- the
+   cloud's filter, as a paraphonic synth's: Env Amount follows the newest held voice, Key Track the voices' mean
+   note. Kept out of Engine.h (its SSE-without-AVX path has a typo, a.v for a.m_v, that Noctuary never compiles; the
+   plugin builds without AVX2). Selection page, Filter box. testFilter.
+3. 426faa7 LFO Phase/Depth/Sync/Mode (Global, Retrigger; Per Voice has no meaning for Zodiacal's instrument-wide
+   sources), Env Depth/Sync, a clock (Internal at Tempo, or the host's tempo and position). The LFOs and envelopes as
+   tables on their pages (a row each; ParamGroup::m_columns), Clock beside them; the inspector shows the new knobs.
+   testLfoClock.
+4. e5b24ea A4, Keys, Purity, Tide (+ period), Transpose (pure intervals, glided), Portamento (from the source's last
+   note); one frequencyOf for every pitch. Conductor page: Tuning box, new Pitch box. testTuning.
+5. e49fde6 MPE: bend, pressure, slide per channel (the master channel moves all), the wheel and channel pressure
+   without MPE -- on the played notes only (the conductors are another player); Press Level/Bright/Near, Slide
+   Filter. Grains page, Expression box. testMpe (with Portamento).
+6. bd17779 Morph A - B: two slots (from the sound or a preset), A - B, Glide; the engine blends the parameters and the
+   matrices (Morph.h), the corpus from the heavier side; a preset, a journey or the map switches it off (as
+   Empyrean's). New Morph page under Modulation. testMorph.
 Levels: none of the defaults changes a preset's level, so no re-measure; a phase that would (the filter on in
 presets) asks first (memory: Zodiacal's levels are one performance -- ask before re-measuring).

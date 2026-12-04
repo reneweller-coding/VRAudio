@@ -85,4 +85,5 @@ headings with good names, the space journeys split by region.
 - G 04.12.2026: Zodiacal's mod dock (the sources as chips along the bottom, Empyrean's), the inspector over the pages'
   bottom (a source's trace, its own knobs, its rows), a chip dragged onto a knob modulates it, the rows as arcs round
   the knobs, a knob's right-click menu with its rows and "Modulate with".
-- Next: I (Zodiacal's fewer settings: its own plan).
+- I 04.12.2026: Zodiacal's settings, all six phases of PLAN_ZODIACAL_SETTINGS.md (its Status); 74 new
+  parameters, 316 in all. Its level re-measure waits for Rene's word (he: "Vermessen wird erst ganz am Ende nach Abstimmung").
