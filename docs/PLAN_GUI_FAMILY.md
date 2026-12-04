@@ -55,4 +55,13 @@ the y axis. Either spread x by rank (percentiles) or give the place to the note 
 Compare its parameters with Empyrean's/Noctuary's per family (filter, envelope, effects, space) and add what a granular
 engine can carry; needs its own plan.
 
-Order proposed: A, B, H, C, D, F, E, then G, then I.
+Order proposed: A, B, H, C, D, F, E, then G, then I. Rene, 04.12.2026: "Ja bitte gehe so vor" -- and finer journey
+headings with good names, the space journeys split by region.
+
+## Status
+- A done 04.12.2026 (all three: Sound, Worlds, Space, Modulation, Harmony, Journeys).
+- Journey headings done 04.12.2026: every journey carries "# group: <heading>" (make_journeys.py of each synth via
+  space_themes.py: regions for the space themes, "Space: Voyages", "Whole Nights", families by whole night or
+  keyword, Noctuary's families Slumber/Abyss/Rites/Frost/Albion/Radiance/Space: The Packs, Crossings); the boxes
+  group by it: Space first, Whole Nights, families A-Z, More, Yours.
+- Next: B, H, C, D, F, E, G, I.

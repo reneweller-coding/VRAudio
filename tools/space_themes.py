@@ -94,6 +94,31 @@ ZODIACAL = [
 THEMES = {"noct": NOCTUARY, "empy": EMPYREAN, "zodi": ZODIACAL}
 GROUP_LINE = "# group: Space"
 
+#: The regions the journey box shows the places under (04.12.2026, Rene: "die vielen Space-Journeys gerne noch weiter
+#: unterteilen"): per synth, a region for each of its sixteen places, in their order.
+REGIONS = {
+    "noct": ["Sun & Comets", "Moons & Planets", "Earth's Sky", "Sun & Comets", "Star Streams", "Signals from the Deep",
+             "Stations & Ships", "Stations & Ships", "Stations & Ships", "Moons & Planets", "Signals from the Deep",
+             "Stations & Ships", "Sun & Comets", "Moons & Planets", "Signals from the Deep", "Moons & Planets"],
+    "empy": ["Sun & Inner Planets", "Sun & Inner Planets", "Sun & Inner Planets", "Giants & Moons", "Giants & Moons",
+             "Giants & Moons", "Ships & Stations", "Ships & Stations", "Ships & Stations", "Lives of Stars",
+             "Lives of Stars", "Lives of Stars", "Lives of Stars", "Gravity & Galaxies", "Gravity & Galaxies",
+             "Comets & Wanderers"],
+    "zodi": ["Radio Planets", "Ancient Light", "Ancient Light", "Solar Winds", "Radio Planets", "Solar Winds",
+             "Ships & Voids", "Ancient Light", "Ships & Voids", "Temples of the Sky", "Temples of the Sky",
+             "Radio Planets", "Solar Winds", "Ships & Voids", "Ancient Light", "Temples of the Sky"],
+}
+
+
+def group_line(category):
+    """The line that puts a journey under a heading of the journey box."""
+    return "# group: " + category
+
+
+def tag(text, category):
+    """A journey's text with its group line before its "journey" line."""
+    return text.replace("\njourney ", "\n" + group_line(category) + "\njourney ", 1)
+
 
 def themes(synth):
     """[(theme name, mood, pool names)] for a synth: 64 of them."""
@@ -102,6 +127,52 @@ def themes(synth):
         for mood, name in zip(MOODS, names):
             out.append((name, mood, pool))
     return out
+
+
+def region_of(synth, name):
+    """The heading a theme of `synth` goes under: "Space: <region>"."""
+    for k, (pool, names) in enumerate(THEMES[synth]):
+        if name in names:
+            return "Space: " + REGIONS[synth][k]
+    return "Space"
+
+
+#: Keywords that put a group's journeys under a family where no whole night names it (Empyrean, Zodiacal); the first
+#: that matches wins. Families named as the whole nights name theirs.
+KEYWORDS = [
+    (r"Sleep|Lullab|Cradle|Slumber|Breath", "Deep Sleep"),
+    (r"Dream|Hypnag|Lucid|Phantom|Ghost|Memor|Premonition|Elsewhere", "Dreams & Phantoms"),
+    (r"Choir|Choru|Voice|Chant|Throat|Kargyraa|Vowel|Monk", "Chorus & Mirrors"),
+    (r"Rain|Storm|Thunder|Weather|Snow|Wind|Cloud|Ice|Frozen|Glacier|Avalanche|Season|Year", "Weather & Growth"),
+    (r"Sea|Ocean|Shore|Beach|Lake|Water|Tide|Wave|Stream|Current|River", "Tides"),
+    (r"Hall|Room|Chapel|Cathedral|Temple|Stone|Cavern|Cave|Labyrinth|Tunnel", "Rooms & Topology"),
+    (r"Swarm|Flock|Firefly|Cricket|Katydid|Frog|Forest|Grove|Garden|Meadow|Woods|Pine|Bamboo|Mycel|Slime|Ecolog",
+     "Living Systems"),
+    (r"Drone|Floor|Pedal|Abyss|Monolith|Pressure|Undertow|Sub |Tectonic|Pillar|Organ|Depth", "Deep Floors"),
+    (r"Light|Prism|Kaleido|Painted|Glass|Shimmer|Halo|Aurora|Glow|Moire", "Light & Depth"),
+    (r"Night|Nocturne|Evening|Twilight|Moon", "Night & Illusions"),
+    (r"Star|Sun|Planet|Orbit|Comet|Galac|Cosmic|Nebula|Pulsar|Quasar|Gravity|Space|Void|Solar|Lunar|Mars|Jovian|"
+     r"Saturn|Ring|Kuiper|Oort|Helio|Station|Ship|Probe|Radio|Plasma|Ion|Magnet|Dark", "Stars & Gravity"),
+    (r"Gong|Bronze|Bell|Metal|Keys|Flute|Register|Harp|Tam-Tam|Overblown|Pluck|String", "Instruments"),
+    (r"Island|Archipelago", "Tides"),
+    (r"Glissand|Pendulum|Microtonal|Synchron|Ripple|Spectr|Attractor|Reservoir|Self-|Smear|Lattice|Spiral|Ink|"
+     r"Feedback|Stretch|Shift|Comb|Barber|Alien|Splinter|Chimera|Period|Talbot|Edge|Quantum|Tonnetz|Endless|Clock|"
+     r"Mirror|Turing|Harmon|Beat|Pad|Air|Machine|Mosaic|Archive|Industr|Tape|Grain|Topolog|Pure", "Patterns & Machines"),
+]
+
+#: The families of space the whole nights name (Empyrean, Zodiacal): their journeys stand under Space as well.
+SPACE_FAMILIES = {"Deep Space", "Stars & Gravity", "Worlds & Moons", "Ships & Voyages", "Deep Time", "Plasma & Voice",
+                  "Far Worlds", "Radio Sky"}
+
+
+def family_of(group, families):
+    """A group's family: the whole night that names it (families: group -> family), else the first keyword's, else
+    "More"."""
+    import re
+    fam = families.get(group)
+    if fam is None:
+        fam = next((f for pattern, f in KEYWORDS if re.search(pattern, group)), "More")
+    return "Space: " + fam if fam in SPACE_FAMILIES else fam
 
 
 def _z(values):
