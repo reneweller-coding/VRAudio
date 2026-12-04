@@ -64,4 +64,25 @@ headings with good names, the space journeys split by region.
   space_themes.py: regions for the space themes, "Space: Voyages", "Whole Nights", families by whole night or
   keyword, Noctuary's families Slumber/Abyss/Rites/Frost/Albion/Radiance/Space: The Packs, Crossings); the boxes
   group by it: Space first, Whole Nights, families A-Z, More, Yours.
-- Next: B, H, C, D, F, E, G, I.
+- B done 04.12.2026: Noctuary's journey cells in a section of their own (Journeys page), Morph with Macros/Vector on
+  Modulation; Empyrean's Morph page (Glide, Morph, slots) under Modulation, the Journeys page the journeys and the
+  timeline alone, the night director under the journeys (Empyrean 4273b7b).
+- H 04.12.2026: Zodiacal's corpus map across by rank (noise, ties by how far from one note), "one note < > noise",
+  bright/dark named; on the Harmony pages the place shows the notes instead (C).
+- C 04.12.2026: the roll with the notes named where each bar begins and the notes sounding now at the right edge --
+  Noctuary's three rolls; Empyrean's NotesView on the new Conductor and Autoplay pages (the Conductor page scrolled by
+  a row at 1280 x 860: split as Noctuary's, MPE by the envelope on Cloud & Filter, where Noctuary has Expression);
+  Zodiacal's picture on Conductor and Chords. Empyrean's layout test measured the pages behind with a stale width --
+  now each page in front.
+- F 04.12.2026: Zodiacal's timeline as Empyrean's band (glide ramps, names on the blocks, hours, the step under way
+  filling); each step's hold and glide as the block's tooltip.
+- D 04.12.2026: Noctuary's Cast page one row -- the knobs at the left, the cast view takes the width and the height
+  (no empty column under the knobs); Empyrean's Harmony pages Conductor, Autoplay, Cast, Tuning as Noctuary's, each
+  conductor page with its roll.
+- E 04.12.2026: Noctuary's Map page -- the Map and Route knobs, the browser's map a second time (big), the route with
+  its waypoints (travel, hold, radius to type, x to remove), + Cursor, + Preset, Clear, Route ...; the browser keeps
+  its map; the Map/Route parameters now on a page (paramsMissingFromPages no longer skips them).
+- G 04.12.2026: Zodiacal's mod dock (the sources as chips along the bottom, Empyrean's), the inspector over the pages'
+  bottom (a source's trace, its own knobs, its rows), a chip dragged onto a knob modulates it, the rows as arcs round
+  the knobs, a knob's right-click menu with its rows and "Modulate with".
+- Next: I (Zodiacal's fewer settings: its own plan).
