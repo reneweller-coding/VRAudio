@@ -38,7 +38,7 @@ FAMILY = [
      'A granular synthesizer on the graphics card: its grains come from Noctuary\'s 8,328 bowls, choirs, organs, rains and '
      'radios, each chosen by a search over all the recordings loaded for the place that fits the chord sounding. The '
      'conductor plays all night in just intonation, 235 journeys glide through 12,288 presets, and its near figures keep '
-     'clear of the chord. For Windows with an NVIDIA GeForce RTX card and Noctuary\'s sample library (free, about 100 GB).',
+     'clear of the chord. For Windows with an NVIDIA GeForce RTX card and Noctuary\'s full sample library (free, about 100 GB).',
      None, []),
     ('Ephemeris', 'BerlinSchoolGenerator', 'Berlin School', 'docs/logo-128.png',
      'Sequenced modular voices and a composer that plays whole pieces and night sets: eight rows orbiting a root, '
