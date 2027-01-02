@@ -103,6 +103,16 @@ def _outside(x, zone):
     return zone[0] - x if x < zone[0] else x - zone[1] if x > zone[1] else 0.0
 
 
+def _beyond(x, least, most):
+    """How far a value lies under `least` or over `most` (None: no such edge, or no value)."""
+    if x is None:
+        return 0.0
+    return max(0.0, least - x if least is not None else 0.0, x - most if most is not None else 0.0)
+
+
+MOST_BEYOND = 25.0   # what a limit costs at the most: five widths out is out
+
+
 def median_pair(names, dist, rng, pairs=2000):
     """What two of the names drawn at random lie apart, in the middle."""
     d = sorted(dist(*rng.sample(names, 2)) for _ in range(pairs))
@@ -125,7 +135,7 @@ class Composed:
 
 
 def compose(title, pool, dist, energy, bright, moving, *, kind="journey", count=12, mean=360.0, mood=None, form=None,
-            cost=None, loud=None, rough=None, places=None, turns=9000):
+            cost=None, loud=None, rough=None, places=None, limits=(), turns=9000):
     """A journey through `pool`.
 
     title     its name: the dice's seed and, unless `form` names one, the form's choice
@@ -137,6 +147,11 @@ def compose(title, pool, dist, energy, bright, moving, *, kind="journey", count=
     loud      name -> LUFS: a step of more than a decibel costs
     rough     name -> value: the opening and a night's presets are kept from the rougher ones
     places    per position the names that may stand there (a voyage through its groups in order), instead of the pool
+    limits    rows (name -> value, least, most, width): what a preset holds ABSOLUTELY, its foundation and its highs as
+              they are heard. Outside least .. most (None: open) it costs the square of the distance in widths; a name
+              without a value costs what those with one cost in the mean: it is no better for not being known. (02.01.2027: everything above is a rank among the pool, so a pool of bright
+              presets made a bright journey and nothing noticed -- the journeys of 31.12.2026 stood 4 dB higher over
+              1.4 kHz than those before them, and no term knew of the bass at all.)
     """
     rng = random.Random(zlib.crc32(("journey:" + title).encode("utf-8")))
     if places is not None:
@@ -172,6 +187,12 @@ def compose(title, pool, dist, energy, bright, moving, *, kind="journey", count=
         want_m[k] = (r + 0.5) / count
     wide = {max(1, min(count - 1, round(u * (count - 1)))) for u in doors} if count >= 8 else set()
     memo = {}
+    beyond = dict.fromkeys(pool, 0.0)
+    for v, least, most, width in limits:
+        cost_of = {n: min(MOST_BEYOND, (_beyond(v[n], least, most) / width) ** 2) for n in pool if v.get(n) is not None}
+        unknown = sum(cost_of.values()) / len(cost_of) if cost_of else 0.0
+        for n in pool:
+            beyond[n] += cost_of.get(n, unknown)
 
     def d(a, b):
         key = (a, b) if a < b else (b, a)
@@ -184,7 +205,7 @@ def compose(title, pool, dist, energy, bright, moving, *, kind="journey", count=
             0.25 * ((pm[n] - want_m[k]) / 0.35) ** 2
         if pr is not None and (k == 0 or kind != "journey"):
             c += 1.5 * (max(0.0, pr[n] - 0.6) / 0.2) ** 2
-        return c
+        return c + beyond[n]
 
     def step(k, a, b):   # into position k
         c = (_outside(d(a, b), DOOR if k in wide else STEP) / 0.12) ** 2
