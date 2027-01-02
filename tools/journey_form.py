@@ -149,9 +149,10 @@ def compose(title, pool, dist, energy, bright, moving, *, kind="journey", count=
     places    per position the names that may stand there (a voyage through its groups in order), instead of the pool
     limits    rows (name -> value, least, most, width): what a preset holds ABSOLUTELY, its foundation and its highs as
               they are heard. Outside least .. most (None: open) it costs the square of the distance in widths; a name
-              without a value costs what those with one cost in the mean: it is no better for not being known. (02.01.2027: everything above is a rank among the pool, so a pool of bright
-              presets made a bright journey and nothing noticed -- the journeys of 31.12.2026 stood 4 dB higher over
-              1.4 kHz than those before them, and no term knew of the bass at all.)
+              without a value costs what those with one cost in the mean: it is no better for not being known.
+              (02.01.2027: everything above is a rank among the pool, so a pool of bright presets made a bright journey
+              and nothing noticed -- the journeys of 31.12.2026 stood 4 dB higher over 1.4 kHz than those before them,
+              and no term knew of the bass at all.)
     """
     rng = random.Random(zlib.crc32(("journey:" + title).encode("utf-8")))
     if places is not None:
